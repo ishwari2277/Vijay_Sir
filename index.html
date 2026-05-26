@@ -1,0 +1,3861 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You Sir – From Confused Students to Growing Developers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Caveat:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ==============================
+   ROOT VARIABLES
+============================== */
+    :root {
+      --teal: #0f2f35;
+      --navy: #08161a;
+      --beige: #d8b08c;
+      --brown: #8b5e3c;
+      --orange: #ffb26b;
+      --cream: #f5f2eb;
+      --glow: rgba(255, 178, 107, 0.35);
+      --glass: rgba(15, 47, 53, 0.55);
+      --glass2: rgba(8, 22, 26, 0.7);
+    }
+
+    /* ==============================
+   RESET & BASE
+============================== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--navy);
+      color: var(--cream);
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--navy);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--brown);
+      border-radius: 3px;
+    }
+
+    /* ==============================
+   SCROLL PROGRESS BAR
+============================== */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--orange), var(--beige), var(--orange));
+      box-shadow: 0 0 12px var(--orange);
+      z-index: 99999;
+      transition: width 0.1s linear;
+    }
+
+    /* ==============================
+   CUSTOM CURSOR
+============================== */
+    #cursor {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 178, 107, 0.9), transparent 70%);
+      position: fixed;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: screen;
+      transition: transform 0.08s ease;
+    }
+
+    .steam-trail {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99997;
+      transform: translate(-50%, -50%);
+      animation: steamUp 0.9s ease-out forwards;
+    }
+
+    @keyframes steamUp {
+      0% {
+        opacity: .7;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -200%) scale(.1);
+      }
+    }
+
+    /* ==============================
+   PARTICLE CANVAS
+============================== */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ==============================
+   NAV DOTS
+============================== */
+    #nav-dots {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 178, 107, .25);
+      border: 1px solid rgba(255, 178, 107, .45);
+      cursor: pointer;
+      transition: all .3s ease;
+      position: relative;
+    }
+
+    .nav-dot:hover,
+    .nav-dot.active {
+      background: var(--orange);
+      box-shadow: 0 0 12px var(--orange);
+      transform: scale(1.4);
+    }
+
+    .nav-dot::after {
+      content: attr(data-label);
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Caveat', cursive;
+      font-size: 12px;
+      color: var(--orange);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none;
+    }
+
+    .nav-dot:hover::after {
+      opacity: 1;
+    }
+
+    /* ==============================
+   MUSIC TOGGLE
+============================== */
+    #music-toggle {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 1000;
+      background: var(--glass);
+      border: 1px solid rgba(255, 178, 107, .3);
+      border-radius: 50px;
+      padding: 10px 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+      color: var(--orange);
+      backdrop-filter: blur(12px);
+      transition: all .3s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .4);
+    }
+
+    #music-toggle:hover {
+      background: rgba(255, 178, 107, .18);
+      box-shadow: 0 0 24px var(--glow);
+    }
+
+    .music-icon {
+      font-size: 20px;
+      animation: musicPulse 2s ease infinite;
+    }
+
+    @keyframes musicPulse {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.25)
+      }
+    }
+
+    /* ==============================
+   EASTER EGG HINT
+============================== */
+    .konami-hint {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      font-family: 'Caveat', cursive;
+      font-size: 13px;
+      color: rgba(255, 178, 107, .28);
+      z-index: 1000;
+      cursor: pointer;
+      transition: color .3s;
+    }
+
+    .konami-hint:hover {
+      color: var(--orange);
+    }
+
+    /* ==============================
+   TOAST
+============================== */
+    #easter-toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: rgba(8, 22, 26, .97);
+      border: 1px solid rgba(255, 178, 107, .5);
+      border-radius: 16px;
+      padding: 14px 28px;
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      color: var(--orange);
+      z-index: 9999;
+      transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+      text-align: center;
+      backdrop-filter: blur(12px);
+      pointer-events: none;
+      max-width: 340px;
+      line-height: 1.4;
+    }
+
+    #easter-toast.show {
+      transform: translateX(-50%) translateY(0);
+      box-shadow: 0 0 30px rgba(255, 178, 107, .25);
+    }
+
+    /* ==============================
+   MISSION FAILED OVERLAY
+============================== */
+    #mission-failed {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .88);
+      z-index: 9800;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    #mission-failed.show {
+      display: flex;
+      animation: fadeInOverlay .4s ease;
+    }
+
+    @keyframes fadeInOverlay {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    .mission-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(42px, 10vw, 96px);
+      color: #ff2222;
+      text-shadow: 0 0 40px rgba(255, 0, 0, .8), 0 0 80px rgba(255, 0, 0, .4);
+      animation: mPulse .5s ease infinite alternate;
+      letter-spacing: 4px;
+    }
+
+    @keyframes mPulse {
+      from {
+        transform: scale(1)
+      }
+
+      to {
+        transform: scale(1.04)
+      }
+    }
+
+    .mission-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 26px;
+      color: #ffaa00;
+    }
+
+    .mission-close {
+      margin-top: 20px;
+      padding: 12px 42px;
+      background: transparent;
+      border: 2px solid #ff2222;
+      color: #ff2222;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .mission-close:hover {
+      background: rgba(255, 0, 0, .2);
+      transform: scale(1.05);
+    }
+
+    /* ==============================
+   EASTER EGG MODE OVERLAY
+============================== */
+    #easter-mode {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .92);
+      z-index: 9700;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    #easter-mode.show {
+      display: flex;
+      animation: fadeInOverlay .4s ease;
+    }
+
+    .easter-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(26px, 5vw, 48px);
+      color: var(--orange);
+      text-align: center;
+      text-shadow: 0 0 30px var(--glow);
+    }
+
+    .easter-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+    }
+
+    .easter-btn {
+      padding: 14px 28px;
+      background: rgba(255, 178, 107, .08);
+      border: 2px solid var(--orange);
+      color: var(--orange);
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .easter-btn:hover {
+      background: rgba(255, 178, 107, .25);
+      transform: scale(1.07);
+    }
+
+    .easter-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      font-size: 32px;
+      color: var(--cream);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* ==============================
+   CLICK PARTICLE
+============================== */
+    .click-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99996;
+      font-size: 16px;
+      animation: cpFloat 1.4s ease-out forwards;
+    }
+
+    @keyframes cpFloat {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-80px) scale(.4);
+      }
+    }
+
+    /* ==============================
+   SECTION BASE
+============================== */
+    .section {
+      min-height: 100vh;
+      position: relative;
+      z-index: 10;
+      padding: 110px 24px;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* ==============================
+   ANIMATION CLASSES
+============================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .fade-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .fade-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .fade-scale {
+      opacity: 0;
+      transform: scale(.9);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .delay-1 {
+      transition-delay: .1s;
+    }
+
+    .delay-2 {
+      transition-delay: .2s;
+    }
+
+    .delay-3 {
+      transition-delay: .3s;
+    }
+
+    .delay-4 {
+      transition-delay: .4s;
+    }
+
+    .delay-5 {
+      transition-delay: .5s;
+    }
+
+    .delay-6 {
+      transition-delay: .6s;
+    }
+
+    .visible {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* ==============================
+   COMMON COMPONENTS
+============================== */
+    .section-label {
+      display: inline-block;
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      color: var(--orange);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(28px, 4.5vw, 56px);
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    .glow-text {
+      background: linear-gradient(135deg, var(--orange), var(--beige));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-story {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(15px, 1.6vw, 18px);
+      color: rgba(245, 242, 235, .82);
+      line-height: 1.95;
+    }
+
+    .highlight {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 178, 107, .35), transparent);
+      margin: 24px 0;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid rgba(255, 178, 107, .15);
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      padding: 28px;
+      transition: all .35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 178, 107, .45);
+      box-shadow: 0 18px 55px rgba(255, 178, 107, .1);
+      transform: translateY(-5px);
+    }
+
+    .timeline-mark {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .tl-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 14px rgba(255, 178, 107, .7);
+      flex-shrink: 0;
+    }
+
+    .tl-label {
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+      color: var(--orange);
+    }
+
+    .handnote {
+      font-family: 'Caveat', cursive;
+      font-size: 17px;
+      color: var(--beige);
+      padding-left: 18px;
+      border-left: 2px dashed rgba(216, 176, 140, .4);
+      margin: 14px 0;
+    }
+
+    /* ==============================
+   HERO SECTION
+============================== */
+    #hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 60%, #163c44 0%, #08161a 68%);
+    }
+
+    .hero-bg-orb {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 178, 107, .08) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: orbPulse 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes orbPulse {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: .5;
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.18);
+        opacity: 1;
+      }
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-p {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 178, 107, .5);
+      animation: hpFloat var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--del, 0s);
+    }
+
+    @keyframes hpFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: .6;
+      }
+
+      50% {
+        transform: translateY(-30px) scale(1.3);
+        opacity: .2;
+      }
+    }
+
+    .hero-content {
+      text-align: center;
+      z-index: 10;
+      padding: 20px;
+      max-width: 820px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      color: var(--orange);
+      background: rgba(255, 178, 107, .1);
+      border: 1px solid rgba(255, 178, 107, .32);
+      padding: 8px 24px;
+      border-radius: 50px;
+      margin-bottom: 32px;
+      animation: floatBadge 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatBadge {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(32px, 5.5vw, 68px);
+      color: var(--cream);
+      line-height: 1.18;
+      text-shadow: 0 0 50px rgba(255, 178, 107, .25);
+      margin-bottom: 22px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(14px, 1.8vw, 19px);
+      color: rgba(245, 242, 235, .68);
+      max-width: 620px;
+      margin: 0 auto 42px;
+      line-height: 1.85;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 16px 50px;
+      background: linear-gradient(135deg, var(--brown), var(--orange));
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all .35s ease;
+      box-shadow: 0 0 35px rgba(255, 178, 107, .35);
+    }
+
+    .hero-cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .2), transparent);
+      transition: left .5s ease;
+    }
+
+    .hero-cta:hover::before {
+      left: 100%;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 45px rgba(255, 178, 107, .55);
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: .9em;
+      background: var(--orange);
+      margin-left: 2px;
+      animation: blink 1s step-end infinite;
+      vertical-align: text-bottom;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    /* steam dots hero */
+    .steam-hero {
+      position: absolute;
+      bottom: 38%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .sh-dot {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 178, 107, .6);
+      border-radius: 50%;
+      animation: shFloat var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--del, 0s);
+    }
+
+    @keyframes shFloat {
+      0% {
+        opacity: .8;
+        transform: translateY(0) translateX(0) scale(1);
+      }
+
+      50% {
+        opacity: .35;
+        transform: translateY(-55px) translateX(var(--dx, 8px)) scale(1.6);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-110px) translateX(var(--dx2, -8px)) scale(0);
+      }
+    }
+
+    /* ==============================
+   SECTION 1 — TEAM
+============================== */
+    #team {
+      background: linear-gradient(180deg, #08161a 0%, #0f2f35 55%, #08161a 100%);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+      margin-top: 56px;
+    }
+
+    .team-img-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+    }
+
+    .team-img-wrap img {
+      width: 100%;
+      display: block;
+      border-radius: 22px;
+      transition: transform .6s ease;
+    }
+
+    .team-img-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    .team-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      box-shadow: inset 0 0 0 2px rgba(255, 178, 107, .3);
+      animation: borderGlow 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes borderGlow {
+
+      0%,
+      100% {
+        box-shadow: inset 0 0 0 2px rgba(255, 178, 107, .25)
+      }
+
+      50% {
+        box-shadow: inset 0 0 0 2px rgba(255, 178, 107, .7)
+      }
+    }
+
+    .project-cards {
+      display: flex;
+      gap: 16px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    .proj-card {
+      flex: 1;
+      min-width: 145px;
+      background: rgba(15, 47, 53, .85);
+      border: 1px solid rgba(255, 178, 107, .2);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all .35s ease;
+    }
+
+    .proj-card:hover {
+      border-color: var(--orange);
+      box-shadow: 0 0 32px rgba(255, 178, 107, .2);
+      transform: translateY(-6px);
+    }
+
+    .proj-card::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: radial-gradient(circle, rgba(255, 178, 107, .04) 0%, transparent 60%);
+      animation: rotate 10s linear infinite;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .proj-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      background: linear-gradient(135deg, var(--orange), var(--beige));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .proj-tag {
+      font-family: 'Caveat', cursive;
+      font-size: 14px;
+      color: rgba(245, 242, 235, .58);
+    }
+
+    /* ==============================
+   SECTION 2 — PHONE INCIDENT
+============================== */
+    #phone {
+      background: linear-gradient(180deg, #08161a 0%, #170a00 55%, #08161a 100%);
+    }
+
+    .comic-img-wrap {
+      margin-top: 44px;
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(255, 140, 0, .15);
+      border: 2px solid rgba(255, 220, 80, .25);
+    }
+
+    .comic-img-wrap img {
+      width: 100%;
+      display: block;
+      border-radius: 20px;
+    }
+
+    .comic-label {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(0, 0, 0, .75);
+      color: #ffd700;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 215, 0, .4);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .panic-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      margin-top: 38px;
+    }
+
+    .stat-card {
+      background: rgba(20, 5, 0, .75);
+      border: 1px solid rgba(255, 100, 50, .3);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      transition: all .35s;
+    }
+
+    .stat-card:hover {
+      border-color: rgba(255, 100, 50, .7);
+      transform: translateY(-4px);
+    }
+
+    .stat-lbl {
+      font-family: 'Caveat', cursive;
+      font-size: 17px;
+      color: rgba(255, 200, 150, .85);
+      margin-bottom: 8px;
+    }
+
+    .stat-val {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 38px;
+      color: #ff6b35;
+      text-shadow: 0 0 22px rgba(255, 107, 53, .55);
+    }
+
+    .stat-bar {
+      height: 7px;
+      background: rgba(255, 255, 255, .08);
+      border-radius: 4px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      width: 0;
+      transition: width 2.2s cubic-bezier(.22, .61, .36, 1);
+    }
+
+    .bar-danger {
+      background: linear-gradient(90deg, #ff4444, #ff0000);
+    }
+
+    .bar-zero {
+      background: linear-gradient(90deg, #4444ff, #0044ff);
+    }
+
+    .bar-warning {
+      background: linear-gradient(90deg, #ffaa00, #ff6600);
+    }
+
+    .mission-trigger {
+      cursor: pointer;
+      border: 2px dashed rgba(255, 100, 50, .45);
+    }
+
+    .mission-trigger:hover {
+      border-color: rgba(255, 100, 50, .9);
+      box-shadow: 0 0 25px rgba(255, 50, 0, .25);
+    }
+
+    /* ==============================
+   SECTION 3 — INTERVIEW
+============================== */
+    #interview {
+      background: linear-gradient(180deg, #08161a 0%, #0e1c22 100%);
+    }
+
+    .interview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+      margin-top: 56px;
+    }
+
+    .interview-img-wrap img {
+      width: 100%;
+      border-radius: 22px;
+      border: 2px solid rgba(255, 178, 107, .2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+    }
+
+    .q-bubbles {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .q-bub {
+      background: rgba(15, 47, 53, .75);
+      border-left: 3px solid var(--orange);
+      border-radius: 0 12px 12px 0;
+      padding: 11px 18px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      color: var(--cream);
+    }
+
+    .q-bub.danger {
+      border-color: #ff6b6b;
+      background: rgba(255, 50, 50, .08);
+    }
+
+    .four04 {
+      background: rgba(255, 0, 0, .08);
+      border: 2px solid rgba(255, 60, 60, .4);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 22px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(15px, 2vw, 22px);
+      color: #ff7a7a;
+      text-shadow: 0 0 20px rgba(255, 120, 120, .55);
+      animation: glitch 2.5s steps(1) infinite;
+    }
+
+    @keyframes glitch {
+
+      0%,
+      88%,
+      100% {
+        transform: translateX(0) skew(0);
+      }
+
+      90% {
+        transform: translateX(-4px) skew(-1.2deg);
+      }
+
+      92% {
+        transform: translateX(4px) skew(1.2deg);
+      }
+
+      94% {
+        transform: translateX(-2px) skew(-.5deg);
+      }
+    }
+
+    /* ==============================
+   SECTION 4 — CHAI
+============================== */
+    #chai {
+      background: linear-gradient(180deg, #08161a 0%, #1c0e00 55%, #08161a 100%);
+    }
+
+    .chai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+      margin-top: 56px;
+    }
+
+    .chai-img-wrap img {
+      width: 100%;
+      border-radius: 22px;
+      border: 2px solid rgba(139, 94, 60, .35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+      transition: transform .6s ease;
+    }
+
+    .chai-img-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    .cooling-card {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 178, 107, .2);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 26px;
+    }
+
+    .cool-lbl {
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .cool-track {
+      height: 22px;
+      background: rgba(255, 255, 255, .08);
+      border-radius: 11px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cool-fill {
+      height: 100%;
+      border-radius: 11px;
+      width: 100%;
+      background: linear-gradient(90deg, #ff6600, #ffaa00);
+      transition: width 4.5s ease, background 4.5s ease;
+      position: relative;
+    }
+
+    .cool-emoji {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      transition: all 2s ease;
+    }
+
+    .cool-note {
+      font-family: 'Caveat', cursive;
+      font-size: 13px;
+      color: rgba(255, 178, 107, .55);
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    .chai-dialogue {
+      margin-top: 20px;
+      background: rgba(15, 47, 53, .8);
+      border: 1px solid rgba(255, 178, 107, .22);
+      border-radius: 16px;
+      padding: 20px;
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      color: var(--beige);
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    /* ==============================
+   SECTION 5 — MEMORIES
+============================== */
+    #memories {
+      background: linear-gradient(180deg, #08161a 0%, #0f1c10 55%, #08161a 100%);
+    }
+
+    .memories-img-wrap {
+      margin-top: 50px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 220, 80, .22);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+    }
+
+    .memories-img-wrap img {
+      width: 100%;
+      display: block;
+      border-radius: 20px;
+    }
+
+    .sticky-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 40px;
+      justify-content: center;
+    }
+
+    .sticky {
+      width: 148px;
+      padding: 18px 14px;
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      color: #333;
+      border-radius: 4px;
+      box-shadow: 3px 4px 14px rgba(0, 0, 0, .4);
+      transform: rotate(var(--r, 0deg));
+      transition: all .35s cubic-bezier(.34, 1.56, .64, 1);
+      cursor: pointer;
+      position: relative;
+      user-select: none;
+    }
+
+    .sticky::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 14px;
+      background: rgba(0, 0, 0, .18);
+      clip-path: polygon(25% 0%, 75% 0%, 100% 100%, 0% 100%);
+    }
+
+    .sticky:hover {
+      transform: rotate(0deg) scale(1.15) translateY(-12px);
+      z-index: 20;
+      box-shadow: 5px 12px 30px rgba(0, 0, 0, .5);
+    }
+
+    /* ==============================
+   SECTION 6 — LESSONS
+============================== */
+    #lessons {
+      background: linear-gradient(180deg, #08161a 0%, #040e12 100%);
+    }
+
+    .lessons-wrap {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .student-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      margin-top: 56px;
+    }
+
+    .stu-card {
+      background: rgba(15, 47, 53, .6);
+      border: 1px solid rgba(255, 178, 107, .15);
+      border-radius: 22px;
+      padding: 30px 34px;
+      backdrop-filter: blur(12px);
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      transition: all .35s;
+    }
+
+    .stu-card::before {
+      content: '"';
+      position: absolute;
+      top: 6px;
+      left: 18px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: 110px;
+      color: rgba(255, 178, 107, .08);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .stu-card:hover {
+      border-color: rgba(255, 178, 107, .45);
+      box-shadow: 0 0 45px rgba(255, 178, 107, .1);
+      transform: translateY(-4px);
+    }
+
+    .stu-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--orange);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stu-name::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 178, 107, .2);
+    }
+
+    .stu-quote {
+      font-family: 'Nunito', sans-serif;
+      font-size: 18px;
+      color: var(--cream);
+      line-height: 1.85;
+      font-style: italic;
+    }
+
+    .mentor-box {
+      margin-top: 56px;
+      padding: 42px 36px;
+      background: radial-gradient(ellipse at center, rgba(255, 178, 107, .1), transparent);
+      border: 1px solid rgba(255, 178, 107, .3);
+      border-radius: 22px;
+      text-align: center;
+      transition: all .35s;
+    }
+
+    .mentor-box:hover {
+      box-shadow: 0 0 50px rgba(255, 178, 107, .12);
+    }
+
+    .mentor-q {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: clamp(18px, 2.5vw, 30px);
+      color: var(--cream);
+      line-height: 1.55;
+      text-shadow: 0 0 30px rgba(255, 178, 107, .35);
+    }
+
+    /* ==============================
+   ENDING SECTION
+============================== */
+    #ending {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #040d10 0%, #000000 55%, #030810 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stars-field {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--del, 0s);
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: .25;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.7)
+      }
+    }
+
+    .lanterns-field {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .lantern {
+      position: absolute;
+      bottom: -80px;
+      font-size: clamp(28px, 4vw, 46px);
+      animation: lanternRise var(--dur, 9s) ease-in-out forwards;
+      animation-delay: var(--del, 0s);
+      filter: drop-shadow(0 0 18px rgba(255, 178, 107, .9));
+    }
+
+    @keyframes lanternRise {
+      0% {
+        opacity: 0;
+        transform: translateY(0) rotate(-5deg);
+      }
+
+      8% {
+        opacity: 1;
+      }
+
+      92% {
+        opacity: .75;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-110vh) rotate(7deg);
+      }
+    }
+
+    .ending-content {
+      text-align: center;
+      z-index: 10;
+      padding: 40px 22px;
+      max-width: 720px;
+    }
+
+    .ending-headline {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(16px, 2vw, 22px);
+      color: rgba(255, 178, 107, .6);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .ending-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(48px, 8vw, 96px);
+      background: linear-gradient(135deg, var(--orange), var(--beige), var(--cream));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glowTitle 3s ease-in-out infinite;
+      margin-bottom: 38px;
+    }
+
+    @keyframes glowTitle {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 20px rgba(255, 178, 107, .3));
+      }
+
+      50% {
+        filter: drop-shadow(0 0 45px rgba(255, 178, 107, .75));
+      }
+    }
+
+    .ending-poem {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(16px, 1.9vw, 22px);
+      color: rgba(245, 242, 235, .78);
+      line-height: 2.6;
+    }
+
+    .ending-poem p {
+      margin-bottom: 2px;
+    }
+
+    .thanks-big {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(42px, 7vw, 88px);
+      color: var(--orange);
+      text-shadow: 0 0 60px rgba(255, 178, 107, .6);
+      margin-top: 38px;
+      animation: tbPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes tbPulse {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.04)
+      }
+    }
+
+    .sigs {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .sig {
+      font-family: 'Caveat', cursive;
+      font-size: 23px;
+      color: var(--beige);
+      opacity: .82;
+    }
+
+    .silhouettes {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 36px;
+    }
+
+    .sil {
+      border-radius: 22px 22px 4px 4px;
+      background: rgba(245, 242, 235, .12);
+      position: relative;
+    }
+
+    .sil::before {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(245, 242, 235, .12);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .made-with {
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+      color: rgba(255, 178, 107, .35);
+      margin-top: 30px;
+    }
+
+    /* ==============================
+   RESPONSIVE
+============================== */
+    @media (max-width:900px) {
+
+      .team-grid,
+      .interview-grid,
+      .chai-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #nav-dots {
+        display: none;
+      }
+    }
+
+    @media (max-width:600px) {
+      .panic-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project-cards {
+        flex-direction: column;
+      }
+
+      #music-toggle {
+        bottom: 14px;
+        right: 14px;
+        padding: 8px 16px;
+      }
+
+      .konami-hint {
+        bottom: 14px;
+        left: 14px;
+      }
+    }
+
+    @media (max-width:400px) {
+      .panic-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==============================
+       SECTION GLOW DIVIDER
+    ============================== */
+    .section-glow-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 178, 107, .5), rgba(216, 176, 140, .4), rgba(255, 178, 107, .5), transparent);
+      margin: 0;
+      position: relative;
+      z-index: 11;
+    }
+
+    .section-glow-divider::after {
+      content: '';
+      position: absolute;
+      inset: -6px 20%;
+      background: radial-gradient(ellipse, rgba(255, 178, 107, .18) 0%, transparent 70%);
+    }
+
+    /* ==============================
+       NEW SECTION 7 — PLACEMENT
+    ============================== */
+    #placement {
+      background: linear-gradient(180deg, #08161a 0%, #0a1f10 55%, #08161a 100%);
+    }
+
+    .placement-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+      margin-top: 56px;
+    }
+
+    .placement-img-wrap img {
+      width: 100%;
+      border-radius: 22px;
+      border: 2px solid rgba(80, 200, 120, .25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+      transition: transform .6s ease;
+    }
+
+    .placement-img-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Notification popup */
+    .notif-popup {
+      background: rgba(10, 30, 16, .9);
+      border: 1px solid rgba(80, 200, 120, .4);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 20px 0;
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all .6s cubic-bezier(.34, 1.56, .64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .notif-popup::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #4caf50, #81c784);
+      border-radius: 4px 0 0 4px;
+    }
+
+    .notif-popup.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .notif-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .notif-body {
+      flex: 1;
+    }
+
+    .notif-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #81c784;
+    }
+
+    .notif-msg {
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      color: rgba(245, 242, 235, .7);
+      margin-top: 3px;
+    }
+
+    /* Advice cards */
+    .advice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .advice-card {
+      background: rgba(15, 47, 53, .8);
+      border: 1px solid rgba(80, 200, 120, .2);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: 'Caveat', cursive;
+      font-size: 17px;
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all .5s ease;
+    }
+
+    .advice-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .advice-card:hover {
+      border-color: rgba(80, 200, 120, .6);
+      box-shadow: 0 0 20px rgba(80, 200, 120, .12);
+      transform: translateY(-3px);
+    }
+
+    /* Achievement badges */
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, rgba(255, 178, 107, .15), rgba(216, 176, 140, .1));
+      border: 1px solid rgba(255, 178, 107, .35);
+      border-radius: 50px;
+      padding: 7px 18px;
+      font-family: 'Caveat', cursive;
+      font-size: 15px;
+      color: var(--orange);
+      opacity: 0;
+      transform: scale(.8);
+      transition: all .4s ease;
+    }
+
+    .badge.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .badge:hover {
+      background: rgba(255, 178, 107, .25);
+      transform: scale(1.06);
+    }
+
+    /* Celebration card */
+    .celebration-card {
+      background: radial-gradient(ellipse at center, rgba(255, 215, 0, .1), rgba(15, 47, 53, .8));
+      border: 2px solid rgba(255, 215, 0, .3);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      margin-top: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .celebration-card::before {
+      content: '🏆';
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 36px;
+      filter: drop-shadow(0 0 12px rgba(255, 215, 0, .7));
+      animation: trophyPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes trophyPulse {
+
+      0%,
+      100% {
+        transform: scale(1) rotate(-5deg)
+      }
+
+      50% {
+        transform: scale(1.1) rotate(5deg)
+      }
+    }
+
+    .celebration-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(22px, 3vw, 34px);
+      background: linear-gradient(135deg, #ffd700, #ffb26b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .celebration-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      color: rgba(245, 242, 235, .75);
+      margin-top: 8px;
+    }
+
+    /* Comic bubble */
+    .comic-bubble {
+      position: relative;
+      background: rgba(255, 255, 255, .96);
+      color: #1a1a1a;
+      border-radius: 18px;
+      padding: 14px 20px;
+      font-family: 'Caveat', cursive;
+      font-size: 19px;
+      display: inline-block;
+      margin: 8px 0;
+      box-shadow: 3px 4px 14px rgba(0, 0, 0, .3);
+      max-width: 100%;
+      line-height: 1.5;
+    }
+
+    .comic-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 22px;
+      border: 12px solid transparent;
+      border-top-color: rgba(255, 255, 255, .96);
+      border-bottom: 0;
+    }
+
+    .comic-bubble.right::after {
+      left: auto;
+      right: 22px;
+    }
+
+    .comic-bubble.green {
+      background: rgba(200, 255, 220, .95);
+    }
+
+    .comic-bubble.green::after {
+      border-top-color: rgba(200, 255, 220, .95);
+    }
+
+    .comic-bubble.gold {
+      background: rgba(255, 240, 180, .97);
+    }
+
+    .comic-bubble.gold::after {
+      border-top-color: rgba(255, 240, 180, .97);
+    }
+
+    /* Journey line */
+    .journey-line-wrap {
+      margin-top: 36px;
+    }
+
+    .journey-line-title {
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+
+    .journey-steps {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      position: relative;
+    }
+
+    .journey-steps::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background: linear-gradient(90deg, #4caf50, #ffd700, var(--orange));
+    }
+
+    .jstep {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .jstep-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4caf50, #81c784);
+      border: 2px solid rgba(255, 255, 255, .2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 0 14px rgba(76, 175, 80, .5);
+      opacity: 0;
+      transform: scale(0);
+      transition: all .4s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .jstep-dot.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .jstep-lbl {
+      font-family: 'Caveat', cursive;
+      font-size: 13px;
+      color: rgba(245, 242, 235, .7);
+      text-align: center;
+    }
+
+    /* Lessons learned grid */
+    .ll-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .ll-card {
+      background: rgba(15, 47, 53, .6);
+      border: 1px solid rgba(255, 178, 107, .15);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all .5s ease;
+    }
+
+    .ll-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ll-card:hover {
+      border-color: rgba(255, 178, 107, .5);
+      transform: translateY(-4px);
+    }
+
+    .ll-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .ll-text {
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+      color: var(--cream);
+    }
+
+    @media (max-width:900px) {
+      .placement-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width:500px) {
+      .advice-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==============================
+       NEW SECTION 8 — SALMAN KHAN
+    ============================== */
+    #salman {
+      background: linear-gradient(180deg, #08161a 0%, #120808 55%, #08161a 100%);
+    }
+
+    .salman-img-wrap img {
+      width: 100%;
+      border-radius: 22px;
+      border: 2px solid rgba(255, 100, 60, .25);
+      box-shadow: 0 24px 60px rgba(255, 60, 0, .15);
+      transition: transform .6s ease;
+    }
+
+    .salman-img-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Terminal box */
+    .terminal-box {
+      background: #0d1117;
+      border: 1px solid rgba(80, 255, 80, .3);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #00ff41;
+      margin: 18px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .terminal-box::before {
+      content: '● ● ●';
+      display: block;
+      font-size: 10px;
+      color: rgba(255, 255, 255, .3);
+      margin-bottom: 10px;
+      letter-spacing: 3px;
+    }
+
+    .terminal-line {
+      margin: 3px 0;
+    }
+
+    .terminal-line.err {
+      color: #ff5555;
+    }
+
+    .terminal-line.warn {
+      color: #ffb86c;
+    }
+
+    .terminal-line.ok {
+      color: #50fa7b;
+    }
+
+    .terminal-cursor {
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    /* Error cards */
+    .error-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .error-card {
+      background: rgba(30, 5, 5, .8);
+      border: 2px solid rgba(255, 60, 60, .35);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      opacity: 0;
+      transform: scale(.85);
+      transition: all .5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .error-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse, rgba(255, 50, 50, .07), transparent);
+      animation: errPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes errPulse {
+
+      0%,
+      100% {
+        opacity: .5
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    .error-card.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .error-card:hover {
+      border-color: rgba(255, 60, 60, .8);
+      box-shadow: 0 0 25px rgba(255, 50, 50, .2);
+    }
+
+    .error-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(26px, 4vw, 42px);
+      color: #ff4444;
+      text-shadow: 0 0 20px rgba(255, 68, 68, .6);
+    }
+
+    .error-sublbl {
+      font-family: 'Caveat', cursive;
+      font-size: 14px;
+      color: rgba(255, 150, 150, .7);
+      margin-top: 4px;
+    }
+
+    /* Hero entry spotlight */
+    .sir-entry {
+      background: linear-gradient(135deg, rgba(255, 178, 107, .08), rgba(15, 47, 53, .8));
+      border: 1px solid rgba(255, 178, 107, .25);
+      border-radius: 18px;
+      padding: 24px;
+      margin-top: 22px;
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .sir-entry::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(255, 178, 107, .18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .sir-entry-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: clamp(15px, 1.8vw, 20px);
+      color: var(--cream);
+      line-height: 1.7;
+    }
+
+    /* Salman quote */
+    .salman-quote {
+      background: linear-gradient(135deg, rgba(255, 178, 107, .12), rgba(255, 215, 0, .08));
+      border: 2px solid rgba(255, 215, 0, .35);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      margin-top: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .salman-quote::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(255, 215, 0, .07), transparent);
+      animation: goldPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes goldPulse {
+
+      0%,
+      100% {
+        opacity: .5
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    .salman-quote-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(18px, 2.5vw, 28px);
+      color: #ffd700;
+      text-shadow: 0 0 30px rgba(255, 215, 0, .5);
+      position: relative;
+      line-height: 1.5;
+    }
+
+    /* Debug sticky notes */
+    .debug-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .dnote {
+      padding: 14px 18px;
+      font-family: 'Caveat', cursive;
+      font-size: 17px;
+      color: #333;
+      border-radius: 4px;
+      box-shadow: 2px 3px 10px rgba(0, 0, 0, .4);
+      transform: rotate(var(--r, 0deg));
+      transition: all .3s ease;
+      cursor: pointer;
+    }
+
+    .dnote:hover {
+      transform: rotate(0deg) scale(1.1) translateY(-6px);
+      z-index: 5;
+    }
+
+    @media (max-width:900px) {
+      .salman-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* ==============================
+       NEW SECTION 9 — MITHAI
+    ============================== */
+    #mithai {
+      background: linear-gradient(180deg, #08161a 0%, #1a1008 55%, #08161a 100%);
+    }
+
+    .mithai-img-wrap img {
+      width: 100%;
+      border-radius: 22px;
+      border: 2px solid rgba(255, 200, 80, .25);
+      box-shadow: 0 24px 60px rgba(180, 100, 0, .2);
+      transition: transform .6s ease;
+    }
+
+    .mithai-img-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Fridge animation */
+    .fridge-card {
+      background: rgba(210, 240, 255, .06);
+      border: 1px solid rgba(180, 220, 255, .2);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fridge-emoji {
+      font-size: 52px;
+      display: block;
+      margin-bottom: 10px;
+      animation: fridgeShake 4s ease-in-out infinite;
+    }
+
+    @keyframes fridgeShake {
+
+      0%,
+      90%,
+      100% {
+        transform: translateY(0);
+      }
+
+      92% {
+        transform: translateY(-4px);
+      }
+
+      94% {
+        transform: translateY(3px);
+      }
+    }
+
+    .fridge-label {
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      color: rgba(180, 220, 255, .75);
+    }
+
+    /* Reminder box */
+    .reminder-box {
+      background: rgba(10, 10, 30, .9);
+      border: 2px solid rgba(100, 150, 255, .5);
+      border-radius: 20px;
+      padding: 22px;
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reminder-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6497ff, #a78bfa, #6497ff);
+      animation: remindSlide 2s linear infinite;
+    }
+
+    @keyframes remindSlide {
+      0% {
+        background-position: 0%
+      }
+
+      100% {
+        background-position: 200%
+      }
+    }
+
+    .reminder-icon {
+      font-size: 36px;
+      text-align: center;
+      display: block;
+      margin-bottom: 12px;
+      animation: ringShake .6s ease-in-out infinite;
+    }
+
+    @keyframes ringShake {
+
+      0%,
+      100% {
+        transform: rotate(0);
+      }
+
+      20% {
+        transform: rotate(-12deg);
+      }
+
+      40% {
+        transform: rotate(12deg);
+      }
+
+      60% {
+        transform: rotate(-8deg);
+      }
+
+      80% {
+        transform: rotate(8deg);
+      }
+    }
+
+    .reminder-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: #a78bfa;
+      text-align: center;
+    }
+
+    .reminder-msg {
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      color: var(--cream);
+      text-align: center;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* Sweet delivery */
+    .sweet-delivery {
+      background: radial-gradient(ellipse, rgba(255, 215, 0, .12), rgba(15, 47, 53, .8));
+      border: 2px solid rgba(255, 215, 0, .3);
+      border-radius: 20px;
+      padding: 26px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .sweet-delivery-emoji {
+      font-size: 56px;
+      display: block;
+      animation: floatSweet 2.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSweet {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-3deg)
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(3deg)
+      }
+    }
+
+    .sweet-delivery-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(20px, 3vw, 30px);
+      background: linear-gradient(135deg, #ffd700, #ffb26b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-top: 12px;
+    }
+
+    .sweet-delivery-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      color: rgba(245, 242, 235, .7);
+      margin-top: 8px;
+    }
+
+    /* Recipe card */
+    .recipe-card {
+      background: rgba(255, 255, 255, .04);
+      border: 1px dashed rgba(255, 200, 80, .35);
+      border-radius: 18px;
+      padding: 24px;
+      margin-top: 26px;
+    }
+
+    .recipe-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: #ffd700;
+      margin-bottom: 14px;
+    }
+
+    .recipe-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 200, 80, .1);
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      color: var(--cream);
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: all .4s ease;
+    }
+
+    .recipe-item:last-child {
+      border-bottom: none;
+    }
+
+    .recipe-item.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .recipe-item-icon {
+      font-size: 20px;
+    }
+
+    @media (max-width:900px) {
+      .mithai-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==============================
+     SCROLL PROGRESS
+============================== -->
+  <div id="scroll-progress"></div>
+
+  <!-- ==============================
+     CUSTOM CURSOR
+============================== -->
+  <div id="cursor"></div>
+
+  <!-- ==============================
+     PARTICLE CANVAS
+============================== -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ==============================
+     NAV DOTS
+============================== -->
+  <nav id="nav-dots">
+    <div class="nav-dot active" data-section="hero" data-label="Home"></div>
+    <div class="nav-dot" data-section="team" data-label="The Team"></div>
+    <div class="nav-dot" data-section="phone" data-label="Phone Incident"></div>
+    <div class="nav-dot" data-section="interview" data-label="First Interview"></div>
+    <div class="nav-dot" data-section="chai" data-label="Chai Incident"></div>
+    <div class="nav-dot" data-section="memories" data-label="Memories"></div>
+    <div class="nav-dot" data-section="placement" data-label="Placement 🏆"></div>
+    <div class="nav-dot" data-section="mithai" data-label="Mithai 🍬"></div>
+    <div class="nav-dot" data-section="salman" data-label="Salman Moment 😄"></div>
+    <div class="nav-dot" data-section="lessons" data-label="Lessons"></div>
+    <div class="nav-dot" data-section="ending" data-label="Thank You"></div>
+  </nav>
+
+  <!-- ==============================
+     MUSIC TOGGLE
+============================== -->
+  <button id="music-toggle" onclick="toggleMusic()">
+    <span class="music-icon" id="music-icon">🎵</span>
+    <span id="music-label">Lofi Mode</span>
+  </button>
+
+  <!-- EASTER HINT -->
+  <div class="konami-hint" onclick="showEasterEgg()">✨ Secret Mode</div>
+
+  <!-- TOAST -->
+  <div id="easter-toast"></div>
+
+  <!-- ==============================
+     MISSION FAILED OVERLAY
+============================== -->
+  <div id="mission-failed">
+    <div class="mission-text">MISSION FAILED</div>
+    <div class="mission-sub">Sir detected. Resistance is futile. 😂</div>
+    <button class="mission-close" onclick="document.getElementById('mission-failed').classList.remove('show')">
+      Try Again &nbsp;(You Can't)
+    </button>
+  </div>
+
+  <!-- ==============================
+     EASTER EGG OVERLAY
+============================== -->
+  <div id="easter-mode">
+    <button class="easter-close" onclick="document.getElementById('easter-mode').classList.remove('show')">✕</button>
+    <div class="easter-title">🕵️ Secret Developer Mode Activated</div>
+    <div class="easter-options">
+      <button class="easter-btn" onclick="easterAction('detect')">🚨 Avoid Sir Detection</button>
+      <button class="easter-btn" onclick="easterAction('tea')">☕ Tea Saver Mode</button>
+      <button class="easter-btn" onclick="easterAction('deploy')">🚀 Deploy Before Sir Comes</button>
+    </div>
+  </div>
+
+  <!-- ================================================
+     HERO SECTION
+================================================ -->
+  <section id="hero">
+    <div class="hero-bg-orb"></div>
+
+    <!-- floating hero particles -->
+    <div class="hero-particles" id="hero-particles"></div>
+
+    <!-- steam dots -->
+    <div class="steam-hero">
+      <div class="sh-dot" style="--dur:2.4s;--del:0s;--dx:14px;--dx2:-10px;left:-12px;top:0"></div>
+      <div class="sh-dot" style="--dur:3.1s;--del:.5s;--dx:-9px;--dx2:13px;left:0px;top:0"></div>
+      <div class="sh-dot" style="--dur:2.7s;--del:.9s;--dx:11px;--dx2:-6px;left:12px;top:0"></div>
+      <div class="sh-dot" style="--dur:3.5s;--del:.3s;--dx:-13px;--dx2:9px;left:-6px;top:0"></div>
+      <div class="sh-dot" style="--dur:2.9s;--del:.7s;--dx:6px;--dx2:-14px;left:6px;top:0"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">☕ An Unforgettable Internship Story</div>
+      <h1 class="hero-title">
+        Every project taught us<br>
+        <span class="glow-text" id="typing-text"></span><span class="typing-cursor"></span>
+      </h1>
+      <p class="hero-subtitle">
+        An unforgettable journey of learning, debugging, chai, interviews,
+        panic moments, and growth.
+      </p>
+      <button class="hero-cta" onclick="document.getElementById('team').scrollIntoView({behavior:'smooth'})">
+        Begin The Journey &nbsp;↓
+      </button>
+    </div>
+  </section>
+
+  <!-- ================================================
+     SECTION 1 — THE TEAM
+================================================ -->
+  <section class="section" id="team">
+    <div class="container">
+
+      <div class="timeline-mark fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Chapter 01 — The Beginning</div>
+      </div>
+
+      <span class="section-label fade-up delay-1">🖼️ The Team</span>
+      <h2 class="section-title fade-up delay-2">
+        One Team. Two Projects.<br>
+        <span class="glow-text">Endless Possibilities.</span>
+      </h2>
+
+      <div class="team-grid">
+        <!-- Image -->
+        <div class="team-img-wrap fade-left delay-2">
+          <img src="./assets/team.png" alt="The Team"
+            onerror="this.parentElement.style.background='linear-gradient(135deg,#0f2f35,#1a4a54)';this.parentElement.style.minHeight='380px';this.style.display='none'">
+        </div>
+
+        <!-- Text -->
+        <div class="fade-right delay-3">
+          <p class="section-story">
+            We entered as students with <span class="highlight">big ideas</span>.<br>
+            But under your guidance, those ideas slowly became
+            <span class="highlight">real systems</span>.
+          </p>
+          <div class="divider"></div>
+          <p class="section-story">
+            From <span class="highlight">Drishti AI</span> to <span class="highlight">ExcelLoom</span>,<br>
+            every discussion became a learning session,<br>
+            every mistake became experience,<br>
+            and every meeting became motivation.
+          </p>
+          <div class="handnote">← The whiteboard never lied 📊</div>
+          <div class="project-cards">
+            <div class="proj-card">
+              <div class="proj-name">👁 Drishti AI</div>
+              <div class="proj-tag">Intelligent Vision.<br>Smarter Future.</div>
+            </div>
+            <div class="proj-card">
+              <div class="proj-name">📊 ExcelLoom</div>
+              <div class="proj-tag">Weave Data.<br>Drive Impact.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================
+     SECTION 2 — THE PHONE INCIDENT
+================================================ -->
+  <section class="section" id="phone">
+    <div class="container">
+
+      <div class="timeline-mark fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Chapter 02 — The Legendary Incident 😂</div>
+      </div>
+
+      <span class="section-label fade-up delay-1">😂 The Legend</span>
+      <h2 class="section-title fade-up delay-2">
+        The Day Sir Appeared<br>
+        <span class="glow-text">Behind Ishwari</span>
+      </h2>
+
+      <div class="comic-img-wrap fade-scale delay-2">
+        <div class="comic-label">📸 Classified Office Footage</div>
+        <img src="./assets/phone.png" alt="The Phone Incident"
+          onerror="this.parentElement.style.background='linear-gradient(135deg,#1a0a00,#2a1800)';this.parentElement.style.minHeight='420px';this.style.display='none'">
+      </div>
+
+      <div class="handnote fade-up delay-3" style="margin-top:16px;">
+        Ishwari's phone vs Sir's stealth mode. Sir won 2-0. 💀
+      </div>
+
+      <div style="margin-top:26px;">
+        <p class="section-story fade-up delay-2">
+          It started as a peaceful morning. Ritesh was working seriously.
+          Nishant suddenly noticed sir walking from behind.
+        </p>
+        <p class="section-story fade-up delay-3" style="margin-top:14px;">
+          Meanwhile… Ishwari was peacefully multitasking on her phone,
+          completely unaware of the <span class="highlight">incoming danger</span>.
+        </p>
+        <p class="section-story fade-up delay-4" style="margin-top:14px;">
+          And then… Sir suddenly appeared beside the chair.<br>
+          <span class="highlight">Panic level: Production server crash. 🚨</span>
+        </p>
+      </div>
+
+      <!-- Panic Stats -->
+      <div class="panic-stats">
+        <div class="stat-card fade-up delay-2">
+          <div class="stat-lbl">Panic Level</div>
+          <div class="stat-val" id="stat-panic">0%</div>
+          <div class="stat-bar">
+            <div class="bar-fill bar-danger" id="bar-panic" data-w="99"></div>
+          </div>
+        </div>
+        <div class="stat-card fade-up delay-3">
+          <div class="stat-lbl">Escape Probability</div>
+          <div class="stat-val" id="stat-escape">0%</div>
+          <div class="stat-bar">
+            <div class="bar-fill bar-zero" id="bar-escape" data-w="0"></div>
+          </div>
+        </div>
+        <div class="stat-card fade-up delay-4">
+          <div class="stat-lbl">Sir Detection Speed</div>
+          <div class="stat-val" style="font-size:19px;padding-top:8px;">Too Late 👁️</div>
+          <div class="stat-bar">
+            <div class="bar-fill bar-warning" id="bar-detect" data-w="100"></div>
+          </div>
+        </div>
+        <div class="stat-card mission-trigger fade-up delay-5"
+          onclick="document.getElementById('mission-failed').classList.add('show')">
+          <div class="stat-lbl">Click to Replay</div>
+          <div class="stat-val" style="font-size:34px;">💀</div>
+          <div style="font-family:'Caveat',cursive;font-size:13px;color:rgba(255,200,150,.55);margin-top:8px;">
+            Mission Failed — Tap to Feel
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================
+     SECTION 3 — THE FIRST INTERVIEW
+================================================ -->
+  <section class="section" id="interview">
+    <div class="container">
+
+      <div class="timeline-mark fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Chapter 03 — The Deep Dive 🧠</div>
+      </div>
+
+      <span class="section-label fade-up delay-1">🧠 The First Test</span>
+      <h2 class="section-title fade-up delay-2">
+        The First<br>
+        <span class="glow-text">Technical Deep Dive</span>
+      </h2>
+
+      <div class="interview-grid">
+        <!-- Image -->
+        <div class="interview-img-wrap fade-left delay-2">
+          <img src="./assets/first_day.png" alt="First Day Interview"
+            onerror="this.parentElement.style.background='linear-gradient(135deg,#0d1a1f,#1a2d35)';this.parentElement.style.minHeight='420px';this.style.display='none'">
+        </div>
+
+        <!-- Text + Bubbles -->
+        <div class="fade-right delay-3">
+          <p class="section-story">
+            The first day in sir's cabin felt like a
+            <span class="highlight">final interview round</span>.
+            Everything started normally…
+          </p>
+          <p class="section-story" style="margin-top:14px;">
+            Until the technical questions began. Sir deeply questioned every project,
+            every architecture decision, every API, every workflow, every design choice.
+          </p>
+          <p class="section-story" style="margin-top:14px;">
+            Ishwari explained her FinTech system. Meanwhile Nishant and
+            Ritesh silently questioned their preparation.
+          </p>
+
+          <div class="q-bubbles">
+            <div class="q-bub fade-up delay-2">❓ Tell me about your FinTech project...</div>
+            <div class="q-bub fade-up delay-3">❓ What APIs did you integrate?</div>
+            <div class="q-bub fade-up delay-4">❓ How did you handle security &amp; compliance?</div>
+            <div class="q-bub danger fade-up delay-5">🔥 <strong>But... WHY Blockchain?</strong></div>
+          </div>
+
+          <div class="four04 fade-up delay-5">
+            404: Ritesh's Confidence Not Found
+          </div>
+          <div class="handnote" style="margin-top:14px;">His soul had a meeting outside 👻</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================
+     SECTION 4 — THE CHAI INCIDENT
+================================================ -->
+  <section class="section" id="chai">
+    <div class="container">
+
+      <div class="timeline-mark fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Chapter 04 — The Daily Ritual ☕</div>
+      </div>
+
+      <span class="section-label fade-up delay-1">☕ National Tragedy</span>
+      <h2 class="section-title fade-up delay-2">
+        The Chai That Always<br>
+        <span class="glow-text">Became Cold</span>
+      </h2>
+
+      <div class="chai-grid">
+        <!-- Text left -->
+        <div class="fade-left delay-2">
+          <p class="section-story">
+            Every day, chai arrived <span class="highlight">perfectly on time</span>.
+            And every day, the discussions became so engaging,
+            that sir forgot to drink it.
+          </p>
+          <p class="section-story" style="margin-top:14px;">
+            Ideas kept flowing. Projects kept evolving.
+            Discussions became brainstorming sessions.
+            And by the time anyone noticed…
+          </p>
+          <p class="section-story" style="margin-top:14px; font-weight:700; color:var(--beige);">
+            The chai had already gone cold. ☕❄️
+          </p>
+          <p class="section-story" style="margin-top:10px; font-style:italic;
+           font-size:15px; color:rgba(245,242,235,.55);">
+            We still apologize for this national loss.
+          </p>
+
+          <!-- Cooling bar -->
+          <div class="cooling-card fade-up delay-3">
+            <div class="cool-lbl">☕ Chai Temperature Meter</div>
+            <div class="cool-track">
+              <div class="cool-fill" id="cool-fill">
+                <div class="cool-emoji" id="cool-emoji">🔥</div>
+              </div>
+            </div>
+            <div class="cool-note">…cooled during discussion</div>
+          </div>
+
+          <!-- Dialogue -->
+          <div class="chai-dialogue fade-up delay-4">
+            "No problem! Ideas garam hone chahiye,<br>
+            chai thandi bhi chal jayegi 😄"
+          </div>
+        </div>
+
+        <!-- Image right -->
+        <div class="chai-img-wrap fade-right delay-3">
+          <img src="./assets/chai.png" alt="Chai Incident"
+            onerror="this.parentElement.style.background='linear-gradient(135deg,#1c0e00,#2a1800)';this.parentElement.style.minHeight='420px';this.style.display='none'">
+          <div class="handnote" style="margin-top:14px;">The evidence. Cold chai. Great ideas. 🫖</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================
+     SECTION 5 — FUN MEMORIES
+================================================ -->
+  <section class="section" id="memories">
+    <div class="container">
+
+      <div class="timeline-mark fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Chapter 05 — The Good Times 🏆</div>
+      </div>
+
+      <span class="section-label fade-up delay-1">🏆 The Archive</span>
+      <h2 class="section-title fade-up delay-2">
+        Fun Team<br>
+        <span class="glow-text">Memories</span>
+      </h2>
+
+      <div class="memories-img-wrap fade-scale delay-2">
+        <img src="./assets/intro.png" alt="Team Fun Memories"
+          onerror="this.parentElement.style.background='linear-gradient(135deg,#0f1c10,#1a2d1a)';this.parentElement.style.minHeight='450px';this.style.display='none'">
+      </div>
+
+      <div class="sticky-grid">
+        <div class="sticky fade-up delay-2" style="background:#ffeb3b;--r:-4deg">📅 Meeting<br>@ 10 AM</div>
+        <div class="sticky fade-up delay-3" style="background:#ff80ab;--r:3deg">⏰ Deadline<br>(Again!)</div>
+        <div class="sticky fade-up delay-2" style="background:#80deea;--r:-2.5deg">🤝 Trust<br>The Boss</div>
+        <div class="sticky fade-up delay-4" style="background:#a5d6a7;--r:5deg">✅ Nailed It!</div>
+        <div class="sticky fade-up delay-3" style="background:#ffcc80;--r:-3.5deg">🍛 Lunch?<br>YESSS!</div>
+        <div class="sticky fade-up delay-5" style="background:#ce93d8;--r:2.5deg">🏆 Best Boss<br>Ever</div>
+        <div class="sticky fade-up delay-4" style="background:#90caf9;--r:-5deg">🚀 Future<br>Bosses…</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="section-glow-divider"></div>
+
+  <!-- ================================================
+     SECTION 6 — NISHANT'S PLACEMENT JOURNEY
+================================================ -->
+  <section class="section" id="placement">
+    <div class="container">
+
+      <div class="timeline-mark fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Chapter 06 — The Big Win 🏆</div>
+      </div>
+
+      <span class="section-label fade-up delay-1">🏆 The Journey</span>
+      <h2 class="section-title fade-up delay-2">
+        Nishant's<br>
+        <span class="glow-text">Placement Journey</span>
+      </h2>
+      <p class="section-story fade-up delay-2"
+        style="font-family:'Caveat',cursive;font-size:21px;color:var(--beige);margin-bottom:8px;">
+        "Guided by the best. Prepared with confidence. Placed with pride."
+      </p>
+
+      <!-- Grid: image + Part 1 & 2 -->
+      <div class="placement-grid">
+        <div class="placement-img-wrap fade-left delay-2">
+          <img src="./assets/Nishant.png" alt="Nishant's Placement Journey"
+            onerror="this.parentElement.style.background='linear-gradient(135deg,#0a1f10,#1a3020)';this.parentElement.style.minHeight='420px';this.style.display='none'">
+        </div>
+        <div class="fade-right delay-3">
+          <!-- Part 1 -->
+          <div class="handnote">Part 1 — The Shortlist 📬</div>
+          <p class="section-story" style="margin-top:12px;">
+            One normal day suddenly became <span class="highlight">unforgettable</span>.<br>
+            Nishant got shortlisted for an interview.<br><br>
+            Excitement level: <span class="highlight">Uncontrollable.</span><br>
+            Confidence level: Still loading… ⏳
+          </p>
+          <div class="notif-popup fade-up delay-3" style="margin-top:16px;">
+            <div class="notif-icon">📧</div>
+            <div class="notif-body">
+              <div class="notif-title">Congratulations, Nishant!</div>
+              <div class="notif-msg">You have been SHORTLISTED for the next round. — HR Team ✅</div>
+            </div>
+          </div>
+          <div class="comic-bubble green fade-up delay-4" style="margin-top:18px;display:inline-block;">
+            Sir! I got SHORTLISTED! 😁🎉
+          </div>
+
+          <!-- Part 2 -->
+          <div class="handnote" style="margin-top:24px;">Part 2 — Real Mentorship 📋</div>
+          <p class="section-story" style="margin-top:10px;">
+            Sir didn't just say <em>'All the best.'</em><br>
+            He sat down, guided deeply — communication strategy,
+            technical clarity, confidence building, and how to
+            <span class="highlight">present projects properly</span>.<br><br>
+            Not just interview preparation. <strong>Real mentorship.</strong>
+          </p>
+          <div class="advice-grid">
+            <div class="advice-card delay-2">💡 Explain Clearly</div>
+            <div class="advice-card delay-3">💪 Be Confident</div>
+            <div class="advice-card delay-4">📂 Know Your Project Deeply</div>
+            <div class="advice-card delay-5">😄 Don't Panic!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 3 — Placement success -->
+      <div class="celebration-card fade-scale delay-2" style="margin-top:44px;">
+        <div class="celebration-title">Selected. Placed. Dream Unlocked. 🎊</div>
+        <div class="celebration-sub" style="margin-top:12px;">
+          "At that moment, it didn't feel like just a placement.<br>
+          It felt like a <strong>proud mentor watching his student grow.</strong>"
+        </div>
+        <div style="margin-top:18px;">
+          <div class="comic-bubble gold fade-up delay-3" style="display:inline-block;">
+            That's My Boy!
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 4 — Blessings -->
+      <div class="glass-card fade-up delay-3" style="margin-top:26px;text-align:center;">
+        <p class="section-story">
+          The best part wasn't the placement.<br>
+          It was the <span class="highlight">smile, the blessings, the encouragement</span>,<br>
+          and the confidence sir gave for the journey ahead.<br><br>
+          <em style="color:rgba(245,242,235,.6);">Some mentors teach skills.<br>
+            Some mentors <span class="highlight">change confidence</span> forever.</em>
+        </p>
+        <div class="comic-bubble fade-up delay-4"
+          style="margin-top:20px;display:inline-block;background:rgba(255,240,200,.97);">
+          "Good luck for your upcoming journey…<br>
+          aur <span style="color:#e74c3c;font-weight:700;">zyada bhi help mat karna</span> ladkiyo ke chakkar main 😎"
+        </div>
+        <p style="font-family:'Caveat',cursive;font-size:16px;color:rgba(245,242,235,.4);margin-top:10px;">
+          *Team laughter intensifies* 😂
+        </p>
+      </div>
+
+      <!-- Journey line -->
+      <div class="journey-line-wrap fade-up delay-2">
+        <div class="journey-line-title">📍 The Journey So Far</div>
+        <div class="journey-steps">
+          <div class="jstep">
+            <div class="jstep-dot">🎓</div>
+            <div class="jstep-lbl">Enrolled</div>
+          </div>
+          <div class="jstep">
+            <div class="jstep-dot">💻</div>
+            <div class="jstep-lbl">Learned</div>
+          </div>
+          <div class="jstep">
+            <div class="jstep-dot">📧</div>
+            <div class="jstep-lbl">Shortlisted</div>
+          </div>
+          <div class="jstep">
+            <div class="jstep-dot">🧠</div>
+            <div class="jstep-lbl">Guided</div>
+          </div>
+          <div class="jstep">
+            <div class="jstep-dot">🏆</div>
+            <div class="jstep-lbl">Placed!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lessons + Badges -->
+      <div class="handnote" style="margin-top:28px;">Lessons Learned Along The Way</div>
+      <div class="ll-grid">
+        <div class="ll-card delay-2">
+          <div class="ll-icon">🔍</div>
+          <div class="ll-text">Stay Curious</div>
+        </div>
+        <div class="ll-card delay-3">
+          <div class="ll-icon">💪</div>
+          <div class="ll-text">Work Hard</div>
+        </div>
+        <div class="ll-card delay-4">
+          <div class="ll-icon">🤝</div>
+          <div class="ll-text">Take Guidance</div>
+        </div>
+        <div class="ll-card delay-5">
+          <div class="ll-icon">🚀</div>
+          <div class="ll-text">Never Give Up</div>
+        </div>
+        <div class="ll-card delay-5">
+          <div class="ll-icon">😊</div>
+          <div class="ll-text">Enjoy The Journey</div>
+        </div>
+      </div>
+      <div class="badge-row">
+        <div class="badge delay-2">🏆 Placed</div>
+        <div class="badge delay-3">💡 Confident</div>
+        <div class="badge delay-4">📂 Project Master</div>
+        <div class="badge delay-5">🎯 Dream Achieved</div>
+        <div class="badge delay-2">🙏 Mentor's Pride</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="section-glow-divider"></div>
+
+  <!-- ================================================
+     SECTION 7 — THE MITHAI INCIDENT
+================================================ -->
+  <section class="section" id="mithai">
+    <div class="container">
+
+      <div class="timeline-mark fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Chapter 07 — The Sweet Incident 🍬</div>
+      </div>
+
+      <span class="section-label fade-up delay-1">🍬 Sweet Memories</span>
+      <h2 class="section-title fade-up delay-2">
+        The Mithai<br>
+        <span class="glow-text">Incident</span>
+      </h2>
+      <p class="section-story fade-up delay-2"
+        style="font-family:'Caveat',cursive;font-size:21px;color:var(--beige);margin-bottom:8px;">
+        "A Sweet Promise, A Sweeter Reminder."
+      </p>
+
+      <div class="mithai-grid"
+        style="display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;margin-top:40px;">
+
+        <!-- Left: Story Parts 1-3 -->
+        <div class="fade-left delay-2">
+          <div class="handnote">Part 1 — The Rajasthan Promise ✈️</div>
+          <p class="section-story" style="margin-top:12px;">
+            One day, sir was going to <span class="highlight">Rajasthan</span>.<br>
+            Naturally, one important request was made:
+          </p>
+          <div class="comic-bubble fade-up delay-3" style="margin-top:14px;display:inline-block;">
+            "Sir… mithai zaroor laana!" 😄
+          </div>
+          <div class="comic-bubble green fade-up delay-4" style="margin-top:12px;display:inline-block;">
+            "Haan haan, launga!" ✈️
+          </div>
+
+          <div class="handnote" style="margin-top:24px;">Part 2 — The Refrigerator Conspiracy 🌡️</div>
+          <p class="section-story" style="margin-top:10px;">
+            Sir actually brought the mithai. Mission successful. <em>Almost.</em><br>
+            Because… the mithai was peacefully forgotten inside the
+            <span class="highlight">refrigerator</span>.
+          </p>
+          <div class="fridge-card fade-scale delay-3">
+            <span class="fridge-emoji">🍬</span>
+            <div class="fridge-label">Inside the fridge… alone… forgotten… getting cold</div>
+            <div style="font-family:'Caveat',cursive;font-size:16px;color:rgba(180,220,255,.5);margin-top:8px;">
+              "Good intentions… temporarily misplaced."
+            </div>
+          </div>
+
+          <div class="handnote" style="margin-top:24px;">Part 3 — The Office Realization 🤦</div>
+          <div class="comic-bubble fade-up delay-3" style="margin-top:12px;display:inline-block;">
+            "Sir… mithai bahut sweet thi 😄"
+          </div>
+          <p class="section-story" style="margin-top:12px;font-style:italic;color:rgba(245,242,235,.6);">
+            And suddenly… sir realized the truth. He forgot it completely. 🤦‍♂️
+          </p>
+        </div>
+
+        <!-- Right: Image + Parts 4-5 -->
+        <div class="fade-right delay-3">
+          <div class="mithai-img-wrap">
+            <img src="./assets/mithai.png" alt="The Mithai Incident"
+              onerror="this.parentElement.style.background='linear-gradient(135deg,#1a1008,#2a1c08)';this.parentElement.style.minHeight='420px';this.style.display='none'">
+          </div>
+          <div class="handnote" style="margin-top:14px;">Some forget dates. Our sir forgets mithai. 🍬</div>
+
+          <div class="handnote" style="margin-top:24px;">Part 4 — REMINDER MODE ACTIVATED 📱</div>
+          <p class="section-story" style="margin-top:10px;">
+            But <span class="highlight">legends learn from mistakes</span>.<br>
+            This time, sir activated the ultimate technology: <strong>REMINDERS</strong>.
+          </p>
+          <div class="reminder-box fade-scale delay-3">
+            <span class="reminder-icon">🔔</span>
+            <div class="reminder-title">10:00 AM — Tomorrow</div>
+            <div class="reminder-msg">"Bring Mithai For My Amazing Team!<br>Don't Forget This Time! 🍬"</div>
+          </div>
+
+          <div class="sweet-delivery fade-scale delay-4">
+            <span class="sweet-delivery-emoji">🎁</span>
+            <div class="sweet-delivery-title">Promise Delivered! 🎊</div>
+            <div class="sweet-delivery-sub">Team happy. Office peaceful. Mithai finally arrived.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sweet ending + Recipe -->
+      <div class="glass-card fade-up delay-2" style="margin-top:36px;text-align:center;">
+        <p class="section-story">
+          Some memories are <span class="highlight">funny</span>.<br>
+          Some are emotional. And some… are <span class="highlight">both</span>.<br><br>
+          <em style="color:rgba(245,242,235,.6);">Sweet moments. Sweeter memories. Sweetest sir.</em>
+        </p>
+        <div style="font-family:'Caveat',cursive;font-size:21px;color:var(--beige);margin-top:16px;font-style:italic;">
+          "Every trip, every lesson, every laugh and every mithai…<br>
+          part of our unforgettable journey."
+        </div>
+      </div>
+
+      <div class="recipe-card fade-up delay-3">
+        <div class="recipe-title">📋 Recipe Of A Great Boss</div>
+        <div class="recipe-item delay-2"><span class="recipe-item-icon">🎯</span> Guidance — unlimited</div>
+        <div class="recipe-item delay-3"><span class="recipe-item-icon">🤝</span> Support — always available</div>
+        <div class="recipe-item delay-4"><span class="recipe-item-icon">💡</span> Motivation — daily dose</div>
+        <div class="recipe-item delay-5"><span class="recipe-item-icon">⚡</span> Timely Scolding — just enough 😄</div>
+        <div class="recipe-item delay-5"><span class="recipe-item-icon">🍬</span> Mithai — eventually delivered ✅</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="section-glow-divider"></div>
+
+  <!-- ================================================
+     SECTION 8 — THE SALMAN KHAN MOMENT (funny, kept last)
+================================================ -->
+  <section class="section" id="salman">
+    <div class="container">
+
+      <div class="timeline-mark fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Chapter 08 — The Legendary Excuse 😄</div>
+      </div>
+
+      <span class="section-label fade-up delay-1">😄 The Classic</span>
+      <h2 class="section-title fade-up delay-2">
+        The<br>
+        <span class="glow-text">"Salman Khan" Moment</span>
+      </h2>
+      <p class="section-story fade-up delay-2"
+        style="font-family:'Caveat',cursive;font-size:21px;color:var(--beige);margin-bottom:8px;">
+        "When reality hits different on different systems. 😄"
+      </p>
+
+      <div class="salman-grid"
+        style="display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;margin-top:40px;">
+
+        <!-- Left: Setup + Disaster + Sir entry -->
+        <div class="fade-left delay-2">
+          <div class="handnote">Part 1 — Run Setup Time! 💻</div>
+          <p class="section-story" style="margin-top:12px;">
+            Everything started <span class="highlight">confidently</span>.<br>
+            Same code. Same setup. Same expectations.<br>
+            Ishwari and Ritesh proudly ran the project on their systems.<br>
+            For exactly <span class="highlight">3 seconds</span>… everything looked successful.
+          </p>
+          <div class="terminal-box fade-up delay-3">
+            <div class="terminal-line ok">$ npm run dev</div>
+            <div class="terminal-line ok">✓ Starting server...</div>
+            <div class="terminal-line ok">✓ Compiled successfully!</div>
+            <div class="terminal-line warn">⚠ Something feels off...</div>
+            <div class="terminal-line err">✗ Error: Module not found 💀</div>
+            <div class="terminal-line err">✗ Cannot read property of undefined</div>
+            <div class="terminal-line"><span style="color:#ffb86c">$ </span><span class="terminal-cursor">_</span></div>
+          </div>
+          <div class="comic-bubble fade-up delay-3"
+            style="margin-top:12px;display:inline-block;background:rgba(200,255,200,.95);">
+            LET'S GO! 🚀 &nbsp;(for exactly 3 seconds...)
+          </div>
+
+          <div class="handnote" style="margin-top:24px;">Part 2 — Something Doesn't Work 💥</div>
+          <p class="section-story" style="margin-top:10px;">
+            And then… One system failed.<br>
+            Then another failed <em>differently</em>.<br>
+            <span class="highlight">Different systems. Different errors. Same pain.</span>
+          </p>
+          <div class="error-grid">
+            <div class="error-card delay-2">
+              <div class="error-label">FAIL</div>
+              <div class="error-sublbl">System 1 💀</div>
+            </div>
+            <div class="error-card delay-3">
+              <div class="error-label">ERROR</div>
+              <div class="error-sublbl">System 2 🔴</div>
+            </div>
+            <div class="error-card delay-4">
+              <div class="error-label">WHY 😭</div>
+              <div class="error-sublbl">Both of us</div>
+            </div>
+          </div>
+
+          <div class="sir-entry fade-up delay-3" style="margin-top:24px;">
+            <div class="handnote" style="border:none;padding:0;margin-bottom:10px;">Part 3 — Sir Enters The Chat 🎬
+            </div>
+            <p class="sir-entry-text">
+              As panic slowly increased, sir entered the <span class="highlight">debugging battlefield</span>.<br><br>
+              The classic question arrived:
+            </p>
+            <div class="comic-bubble fade-up delay-4" style="margin-top:14px;display:inline-block;">
+              "Kya hua? Kyun nahi chal raha? 🤔"
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Image + Excuse + Salman quote + Debug notes -->
+        <div class="fade-right delay-3">
+          <div class="salman-img-wrap">
+            <img src="./assets/salman_moment.png" alt="The Salman Khan Moment"
+              onerror="this.parentElement.style.background='linear-gradient(135deg,#120808,#1a0f0f)';this.parentElement.style.minHeight='420px';this.style.display='none'">
+          </div>
+          <div class="handnote" style="margin-top:14px;">Same team. Same problems. Better learning. 💪</div>
+
+          <div class="handnote" style="margin-top:24px;">Part 4 — We Say The Magic Line 🙏</div>
+          <p class="section-story" style="margin-top:10px;">
+            And finally… we said the <span class="highlight">legendary line</span><br>
+            every developer says when stuck:
+          </p>
+          <div class="comic-bubble fade-up delay-3" style="margin-top:12px;display:inline-block;">
+            "Sir… <strong>hamare ispe ho raha hai…</strong> 🙏"
+          </div>
+          <p class="section-story" style="margin-top:12px;font-style:italic;color:rgba(245,242,235,.6);">
+            At that exact moment, sir gave <span class="highlight">the smile</span>.<br>
+            The smile that says: "I've heard this 500 times."
+          </p>
+          <div class="comic-bubble gold fade-up delay-4" style="margin-top:10px;display:inline-block;">
+            "Hmmm… Classic!" 😏
+          </div>
+
+          <div class="salman-quote fade-scale delay-3" style="margin-top:22px;">
+            <div class="salman-quote-text">
+              "Salman Khan mat bano!<br>
+              Excuses nahi,<br>
+              <span style="color:var(--orange);">problem solve karo</span> 😄"
+            </div>
+            <div style="font-family:'Caveat',cursive;font-size:16px;color:rgba(255,215,0,.6);margin-top:12px;">
+              — That one sentence became legendary 🌟
+            </div>
+          </div>
+
+          <div class="debug-notes">
+            <div class="dnote fade-up delay-2" style="background:#ffeb3b;--r:-3deg;">📌 Debugging starts<br>from
+              acceptance</div>
+            <div class="dnote fade-up delay-3" style="background:#ff80ab;--r:2deg;">🚫 No more Salman<br>Khan excuses
+            </div>
+            <div class="dnote fade-up delay-4" style="background:#80deea;--r:-4deg;">✅ Logic same<br>hona chahiye</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 6 — Lesson -->
+      <div class="glass-card fade-up delay-2" style="margin-top:36px;">
+        <div class="handnote" style="margin-bottom:14px;">Part 6 — Lesson Learned 💡</div>
+        <p class="section-story">
+          That day we learned something <span class="highlight">important</span>:
+        </p>
+        <div class="ll-grid" style="margin-top:16px;">
+          <div class="ll-card delay-2">
+            <div class="ll-icon">🚫</div>
+            <div class="ll-text">Don't blame systems</div>
+          </div>
+          <div class="ll-card delay-3">
+            <div class="ll-icon">🔍</div>
+            <div class="ll-text">Understand the issue</div>
+          </div>
+          <div class="ll-card delay-4">
+            <div class="ll-icon">🧘</div>
+            <div class="ll-text">Debug calmly</div>
+          </div>
+          <div class="ll-card delay-5">
+            <div class="ll-icon">✅</div>
+            <div class="ll-text">Solve properly</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:22px;font-family:'Caveat',cursive;font-size:22px;color:var(--beige);">
+          "Same team. Same problems. <span class="highlight">Better learning.</span> Stronger together! 💪"
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="section-glow-divider"></div>
+
+  <!-- ================================================
+     SECTION 9 — WHAT WE LEARNED
+================================================ -->
+  <section class="section" id="lessons">
+    <div class="container">
+
+      <div class="timeline-mark fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Chapter 09 — The Real Lessons 💬</div>
+      </div>
+
+      <div class="lessons-wrap">
+        <span class="section-label fade-up delay-1">💬 From The Heart</span>
+        <h2 class="section-title fade-up delay-2">
+          What We Learned<br>
+          <span class="glow-text">From You</span>
+        </h2>
+
+        <div class="student-cards">
+          <div class="stu-card fade-up delay-2">
+            <div class="stu-name">🌟 Ishwari</div>
+            <div class="stu-quote">
+              "You made me believe ideas can become real systems.
+              You taught me that confidence is built through questions,
+              not avoided because of them."
+            </div>
+          </div>
+          <div class="stu-card fade-up delay-3">
+            <div class="stu-name">⚡ Ritesh</div>
+            <div class="stu-quote">
+              "You taught me to think deeper than syntax.
+              When you asked 'But why Blockchain?' my soul left the room —
+              but my understanding grew immensely."
+            </div>
+          </div>
+          <div class="stu-card fade-up delay-4">
+            <div class="stu-name">🚀 Nishant</div>
+            <div class="stu-quote">
+              "Your guidance changed my confidence completely.
+              From 'Sir idhar aa rahe hain!' panic to genuine growth —
+              you made this entire journey unforgettable."
+            </div>
+          </div>
+        </div>
+
+        <div class="mentor-box fade-scale delay-3">
+          <div class="mentor-q">
+            "A good mentor teaches technology.<br>
+            A great mentor <span class="glow-text">changes journeys.</span>"
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================
+     ENDING SECTION
+================================================ -->
+  <section id="ending">
+    <div class="stars-field" id="stars-field"></div>
+    <div class="lanterns-field" id="lanterns-field"></div>
+
+    <div class="ending-content">
+      <div class="ending-headline fade-up">— With Gratitude —</div>
+      <div class="ending-title fade-up delay-1">Thank You, Sir</div>
+
+      <div class="ending-poem fade-up delay-2">
+        <p>Thank you for every lesson,</p>
+        <p>every question,</p>
+        <p>every challenge,</p>
+        <p>every laugh,</p>
+        <p>and every opportunity.</p>
+      </div>
+
+      <span class="thanks-big fade-up delay-3">🙏</span>
+
+      <div class="sigs fade-up delay-4">
+        <span class="sig">— Ishwari</span>
+        <span class="sig">— Ritesh</span>
+        <span class="sig">— Nishant</span>
+      </div>
+
+      <div class="silhouettes fade-up delay-5">
+        <div class="sil" style="width:38px;height:76px;border-radius:22px 22px 4px 4px;">
+          <div style="width:23px;height:23px;border-radius:50%;background:rgba(245,242,235,.12);
+          position:absolute;top:-30px;left:50%;transform:translateX(-50%);"></div>
+        </div>
+        <div class="sil" style="width:46px;height:88px;border-radius:22px 22px 4px 4px;">
+          <div style="width:28px;height:28px;border-radius:50%;background:rgba(245,242,235,.12);
+          position:absolute;top:-36px;left:50%;transform:translateX(-50%);"></div>
+        </div>
+        <div class="sil" style="width:38px;height:76px;border-radius:22px 22px 4px 4px;">
+          <div style="width:23px;height:23px;border-radius:50%;background:rgba(245,242,235,.12);
+          position:absolute;top:-30px;left:50%;transform:translateX(-50%);"></div>
+        </div>
+      </div>
+
+      <div class="made-with fade-up delay-5">
+        Made with ❤️ by three grateful students
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+     JAVASCRIPT
+================================================ -->
+  <script>
+    /* ==============================
+       CURSOR
+    ============================== */
+    const cursorEl = document.getElementById('cursor');
+    let mx = 0, my = 0, trailTick = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursorEl.style.left = mx + 'px';
+      cursorEl.style.top = my + 'px';
+      if (++trailTick % 4 === 0) spawnSteamTrail(mx, my);
+    });
+
+    function spawnSteamTrail(x, y) {
+      const t = document.createElement('div');
+      t.className = 'steam-trail';
+      const sz = 4 + Math.random() * 6;
+      t.style.cssText = `
+    left:${x}px; top:${y}px;
+    width:${sz}px; height:${sz}px;
+    background:hsla(${30 + Math.random() * 30},90%,68%,0.65);
+    border-radius:50%;
+  `;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 900);
+    }
+
+    /* ==============================
+       PARTICLE CANVAS
+    ============================== */
+    const cvs = document.getElementById('particles-canvas');
+    const ctx = cvs.getContext('2d');
+
+    function resizeCvs() { cvs.width = innerWidth; cvs.height = innerHeight; }
+    resizeCvs();
+    addEventListener('resize', resizeCvs);
+
+    const PARTICLES = Array.from({ length: 90 }, () => ({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      r: Math.random() * 1.8 + .4,
+      vy: -(Math.random() * .45 + .08),
+      vx: (Math.random() - .5) * .2,
+      a: Math.random() * .35 + .08,
+      va: (Math.random() - .5) * .005,
+      col: Math.random() > .5 ? [255, 178, 107] : [216, 176, 140],
+    }));
+
+    (function loop() {
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      PARTICLES.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.col},${Math.max(.04, Math.min(.45, p.a))})`;
+        ctx.fill();
+        p.x += p.vx; p.y += p.vy; p.a += p.va;
+        if (p.y < -4) { p.y = cvs.height + 4; p.x = Math.random() * cvs.width; }
+        if (p.x < 0) p.x = cvs.width;
+        if (p.x > cvs.width) p.x = 0;
+      });
+      requestAnimationFrame(loop);
+    })();
+
+    /* ==============================
+       HERO PARTICLES
+    ============================== */
+    const hpWrap = document.getElementById('hero-particles');
+    for (let i = 0; i < 30; i++) {
+      const d = document.createElement('div');
+      d.className = 'hero-p';
+      const sz = 2 + Math.random() * 5;
+      d.style.cssText = `
+    width:${sz}px; height:${sz}px;
+    left:${Math.random() * 100}%;
+    top:${Math.random() * 100}%;
+    --dur:${3 + Math.random() * 4}s;
+    --del:${Math.random() * 4}s;
+    opacity:${.2 + Math.random() * .5};
+  `;
+      hpWrap.appendChild(d);
+    }
+
+    /* ==============================
+       TYPING EFFECT
+    ============================== */
+    const phrases = [
+      'something new.',
+      'to think deeper.',
+      'to ask better questions.',
+      'that ideas become systems.',
+      'But your guidance taught us everything.'
+    ];
+    let pi = 0, ci = 0, deleting = false;
+    const typEl = document.getElementById('typing-text');
+
+    function type() {
+      const cur = phrases[pi];
+      typEl.textContent = deleting ? cur.slice(0, ci - 1) : cur.slice(0, ci + 1);
+      deleting ? ci-- : ci++;
+      let speed = deleting ? 45 : 95;
+      if (!deleting && ci === cur.length) { speed = 2600; deleting = true; }
+      else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; speed = 350; }
+      setTimeout(type, speed);
+    }
+    type();
+
+    /* ==============================
+       SCROLL PROGRESS
+    ============================== */
+    const progBar = document.getElementById('scroll-progress');
+    function updateProgress() {
+      const pct = scrollY / (document.body.scrollHeight - innerHeight) * 100;
+      progBar.style.width = pct + '%';
+      updateNavDots();
+      checkCooling();
+    }
+    addEventListener('scroll', updateProgress, { passive: true });
+
+    /* ==============================
+       NAV DOTS
+    ============================== */
+    const SECTIONS = ['hero', 'team', 'phone', 'interview', 'chai', 'memories', 'placement', 'mithai', 'salman', 'lessons', 'ending'];
+    const dots = document.querySelectorAll('.nav-dot');
+
+    function updateNavDots() {
+      SECTIONS.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        if (r.top <= innerHeight / 2 && r.bottom >= innerHeight / 2) {
+          dots.forEach(d => d.classList.remove('active'));
+          if (dots[i]) dots[i].classList.add('active');
+        }
+      });
+    }
+    dots.forEach(d => d.addEventListener('click', () => {
+      document.getElementById(d.dataset.section)?.scrollIntoView({ behavior: 'smooth' });
+    }));
+
+    /* ==============================
+       INTERSECTION OBSERVER
+    ============================== */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          // trigger bars
+          const fill = e.target.querySelector('.bar-fill') || (e.target.classList.contains('bar-fill') ? e.target : null);
+          if (e.target.id === 'bar-panic') animateBar('bar-panic', 99, 'stat-panic', true);
+          if (e.target.id === 'bar-escape') animateBar('bar-escape', 0, 'stat-escape', true);
+          if (e.target.id === 'bar-detect') animateBar('bar-detect', 100, null, true);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll(
+      '.fade-up,.fade-left,.fade-right,.fade-scale,.stu-card,.mentor-box,' +
+      '.advice-card,.badge,.ll-card,.jstep-dot,.recipe-item,.notif-popup,' +
+      '.error-card,.dnote'
+    ).forEach(el => io.observe(el));
+    ['bar-panic', 'bar-escape', 'bar-detect'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+
+    /* staggered journey step dots */
+    document.querySelectorAll('.jstep-dot').forEach((dot, i) => {
+      const jio = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) {
+          setTimeout(() => dot.classList.add('visible'), i * 180);
+          jio.disconnect();
+        }
+      }, { threshold: .5 });
+      jio.observe(dot);
+    });
+
+    let statsAnimated = false;
+    function animateBar(barId, target, valId, once) {
+      if (once && statsAnimated && barId === 'bar-panic') return;
+      if (barId === 'bar-panic') statsAnimated = true;
+
+      const bar = document.getElementById(barId);
+      if (bar) bar.style.width = target + '%';
+
+      if (valId) {
+        const valEl = document.getElementById(valId);
+        if (!valEl) return;
+        let cur = 0;
+        const step = target / 60;
+        const t = setInterval(() => {
+          cur = Math.min(cur + step, target);
+          valEl.textContent = Math.round(cur) + '%';
+          if (cur >= target) clearInterval(t);
+        }, 28);
+      }
+    }
+
+    /* ==============================
+       CHAI COOLING
+    ============================== */
+    let cooled = false;
+    function checkCooling() {
+      if (cooled) return;
+      const sec = document.getElementById('chai');
+      if (!sec) return;
+      const r = sec.getBoundingClientRect();
+      if (r.top < innerHeight * .6) {
+        cooled = true;
+        const fill = document.getElementById('cool-fill');
+        const emoji = document.getElementById('cool-emoji');
+        if (fill) {
+          setTimeout(() => {
+            fill.style.transition = 'width 5s ease, background 5s ease';
+            fill.style.background = 'linear-gradient(90deg,#aaddff,#8888cc)';
+            fill.style.width = '22%';
+            setTimeout(() => { if (emoji) emoji.textContent = '❄️'; }, 2500);
+          }, 600);
+        }
+      }
+    }
+
+    /* ==============================
+       STARS (Ending)
+    ============================== */
+    const starsF = document.getElementById('stars-field');
+    for (let i = 0; i < 120; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const sz = .8 + Math.random() * 2.5;
+      s.style.cssText = `
+    width:${sz}px; height:${sz}px;
+    background:${Math.random() > .7 ? 'rgba(255,178,107,.9)' : 'rgba(255,255,255,.85)'};
+    left:${Math.random() * 100}%; top:${Math.random() * 100}%;
+    --dur:${2 + Math.random() * 4}s; --del:${Math.random() * 4}s;
+  `;
+      starsF.appendChild(s);
+    }
+
+    /* ==============================
+       LANTERNS
+    ============================== */
+    const lanternsF = document.getElementById('lanterns-field');
+    const LANTERN_EMOJIS = ['🏮', '✨', '🌟', '💫', '🕯️'];
+    let lanternInterval;
+
+    function spawnLantern() {
+      const l = document.createElement('div');
+      l.className = 'lantern';
+      l.textContent = LANTERN_EMOJIS[Math.floor(Math.random() * LANTERN_EMOJIS.length)];
+      l.style.left = (5 + Math.random() * 90) + '%';
+      const dur = 9 + Math.random() * 7;
+      l.style.setProperty('--dur', dur + 's');
+      l.style.setProperty('--del', '0s');
+      lanternsF.appendChild(l);
+      setTimeout(() => l.remove(), (dur + 2) * 1000);
+    }
+
+    const endingIO = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !lanternInterval) {
+          spawnLantern();
+          lanternInterval = setInterval(spawnLantern, 1800);
+        }
+      });
+    }, { threshold: .25 });
+    const endingSec = document.getElementById('ending');
+    if (endingSec) endingIO.observe(endingSec);
+
+    /* ==============================
+       MUSIC TOGGLE (Web Audio API)
+    ============================== */
+    let audioCtx = null, gainNode = null;
+    let oscs = [], playing = false;
+
+    function toggleMusic() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        gainNode = audioCtx.createGain();
+        gainNode.gain.value = .04;
+        gainNode.connect(audioCtx.destination);
+      }
+      if (playing) {
+        oscs.forEach(o => { try { o.stop(); } catch (e) { } });
+        oscs = []; playing = false;
+        document.getElementById('music-label').textContent = 'Lofi Mode';
+        document.getElementById('music-icon').textContent = '🎵';
+      } else {
+        [[110, .018], [165, .014], [220, .012], [277.2, .009], [330, .007], [440, .005]].forEach(([f, g]) => {
+          const o = audioCtx.createOscillator();
+          const og = audioCtx.createGain();
+          o.type = f < 200 ? 'sine' : 'triangle';
+          o.frequency.value = f;
+          og.gain.value = g;
+          o.connect(og); og.connect(gainNode);
+          o.start(); oscs.push(o);
+        });
+        playing = true;
+        document.getElementById('music-label').textContent = 'Lofi ON ♪';
+        document.getElementById('music-icon').textContent = '🎶';
+        showToast('🎵 Lofi mode on! Chai not included.');
+      }
+    }
+
+    /* ==============================
+       EASTER EGG
+    ============================== */
+    function showEasterEgg() {
+      document.getElementById('easter-mode').classList.add('show');
+    }
+    function easterAction(type) {
+      document.getElementById('easter-mode').classList.remove('show');
+      const msgs = {
+        detect: '🚨 Sir Detection System ACTIVE!\nStealth mode unavailable.\nSir has already seen you. 💀',
+        tea: '☕ Tea Saver Mode ACTIVATED!\nIdeas > Chai temperature.\nSir approved this message.',
+        deploy: '🚀 Deploying before Sir arrives…\nStatus: Sir is already at your desk.\nDeploy anyway? 😅',
+      };
+      showToast(msgs[type]);
+    }
+
+    /* ==============================
+       TOAST
+    ============================== */
+    const toastEl = document.getElementById('easter-toast');
+    let toastTmr;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTmr);
+      toastTmr = setTimeout(() => toastEl.classList.remove('show'), 4500);
+    }
+
+    /* ==============================
+       CLICK PARTICLES
+    ============================== */
+    document.addEventListener('click', e => {
+      const skip = ['#music-toggle', '.konami-hint', '#easter-mode', '#mission-failed',
+        '.hero-cta', '.easter-btn', '.mission-close', '.easter-close', '.sticky', '.nav-dot'];
+      if (skip.some(s => e.target.closest(s))) return;
+      ['☕', '✨', '💫', '🌟', '⚡', '🎉'].slice(0, 3 + Math.floor(Math.random() * 3)).forEach(() => {
+        const p = document.createElement('div');
+        p.className = 'click-particle';
+        p.textContent = ['☕', '✨', '💫', '🌟', '⚡'][Math.floor(Math.random() * 5)];
+        p.style.left = (e.clientX + (Math.random() - .5) * 50) + 'px';
+        p.style.top = (e.clientY + (Math.random() - .5) * 50) + 'px';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1500);
+      });
+    });
+
+    /* ==============================
+       STICKY NOTE CLICK FUN
+    ============================== */
+    document.querySelectorAll('.sticky').forEach(s => {
+      s.addEventListener('click', () => showToast('📌 ' + s.textContent.trim() + ' — memories last forever! 💛'));
+    });
+
+    /* ==============================
+       ENDING FADE-IN TRIGGER
+    ============================== */
+    const endingPoem = document.querySelector('.ending-poem');
+    if (endingPoem) {
+      const epo = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) {
+          endingPoem.classList.add('visible');
+          epo.disconnect();
+        }
+      }, { threshold: .3 });
+      epo.observe(endingPoem);
+    }
+
+    /* ==============================
+       CONFETTI BURST (Placement)
+    ============================== */
+    const CONFETTI_COLORS = ['#ffd700', '#ff6b6b', '#4caf50', '#2196f3', '#ff80ab', '#ffb26b', '#e040fb'];
+    function spawnConfetti(cx, cy, count) {
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement('div');
+        const angle = (Math.random() * 360) * (Math.PI / 180);
+        const speed = 60 + Math.random() * 80;
+        const sz = 6 + Math.random() * 8;
+        c.style.cssText = `
+          position:fixed; pointer-events:none; z-index:99995;
+          width:${sz}px; height:${sz * .5}px;
+          background:${CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)]};
+          left:${cx}px; top:${cy}px; border-radius:2px;
+          animation: none; opacity:1;
+        `;
+        document.body.appendChild(c);
+        const tx = Math.cos(angle) * speed, ty = Math.sin(angle) * speed - 60;
+        c.animate([
+          { transform: `translate(0,0) rotate(0deg)`, opacity: 1 },
+          { transform: `translate(${tx}px,${ty + 120}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+        ], { duration: 900 + Math.random() * 400, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'forwards' });
+        setTimeout(() => c.remove(), 1400);
+      }
+    }
+
+    /* trigger confetti when celebration card enters view */
+    const celebCard = document.querySelector('.celebration-card');
+    if (celebCard) {
+      let confettiDone = false;
+      const cio = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting && !confettiDone) {
+          confettiDone = true;
+          const r = celebCard.getBoundingClientRect();
+          const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          spawnConfetti(cx, cy, 60);
+          setTimeout(() => spawnConfetti(cx - 80, cy, 30), 250);
+          setTimeout(() => spawnConfetti(cx + 80, cy, 30), 450);
+          showToast('🎊 Congratulations Nishant! Placed with pride!');
+          cio.disconnect();
+        }
+      }, { threshold: .5 });
+      cio.observe(celebCard);
+    }
+
+    /* sticky note click for new notes */
+    document.querySelectorAll('.dnote').forEach(n => {
+      n.addEventListener('click', () => showToast('💡 ' + n.textContent.trim()));
+    });
+
+    /* recipe item click */
+    document.querySelectorAll('.recipe-item').forEach(r => {
+      r.addEventListener('click', () => {
+        const icon = r.querySelector('.recipe-item-icon');
+        showToast((icon ? icon.textContent : '✅') + ' ' + r.textContent.trim() + ' — essential ingredient! 😄');
+      });
+    });
+  </script>
+</body>
+
+</html>
